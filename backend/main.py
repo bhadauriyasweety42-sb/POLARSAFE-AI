@@ -27,3 +27,52 @@ def health():
 @app.get("/environment")
 def get_environment():
     return load_environment()
+
+@app.get("/risk")
+def get_risk():
+    environment = load_environment()
+
+    return {
+        "sea_ice_risk": environment["sea_ice"]["risk"],
+        "iceberg_risk": environment["iceberg"]["risk"],
+        "weather_risk": environment["weather"]["risk"],
+        "ocean_risk": environment["ocean"]["risk"],
+        "overall_risk": 22
+    }
+
+
+@app.get("/routes")
+def get_routes():
+    return {
+        "recommended_route": "Route B",
+        "routes": [
+            {
+                "name": "Route A",
+                "risk": 42,
+                "fuel": 120,
+                "eta_hours": 18
+            },
+            {
+                "name": "Route B",
+                "risk": 18,
+                "fuel": 105,
+                "eta_hours": 17
+            },
+            {
+                "name": "Route C",
+                "risk": 25,
+                "fuel": 110,
+                "eta_hours": 19
+            }
+        ]
+    }
+
+
+@app.post("/simulate")
+def simulate_environmental_change():
+    return {
+        "previous_route": "Route B",
+        "new_route": "Route C",
+        "previous_risk": 18,
+        "new_risk": 76
+    }
