@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* True Void Design System */
+  --bg: #030304;
+  --surface: #0F1115;
+  --surface-raised: #15181E;
+  --surface-glass: rgba(15, 17, 21, 0.78);
+  --foreground: #FFFFFF;
+  --muted: #94A3B8;
+  --border: #1E293B;
+  --border-subtle: rgba(30, 41, 59, 0.6);
+  --border-glow: rgba(247, 147, 26, 0.25);
+
+  /* Primary Accent Colors */
+  --primary: #F7931A;
+  --secondary: #EA580C;
+  --tertiary: #FFD600;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #EA580C 0%, #F7931A 100%);
+  --grad-secondary: linear-gradient(135deg, #F7931A 0%, #FFD600 100%);
+  --grad-surface: linear-gradient(180deg, rgba(21, 24, 30, 0.9) 0%, rgba(15, 17, 21, 0.85) 100%);
+  --grad-ocean: radial-gradient(circle at 45% 45%, #0B1E2D 0%, #06111B 65%, #030304 100%);
+
+  /* Polar Ice & Scientific Accents */
+  --cyan: #38BDF8;
+  --cyan-glow: rgba(56, 189, 248, 0.35);
+  --ice-shelf: rgba(186, 230, 253, 0.3);
+  --ice-pack: rgba(56, 189, 248, 0.22);
+  
+  /* Status Colors */
+  --safe: #10B981;
+  --warn: #F59E0B;
+  --danger: #EF4444;
+  --danger-glow: rgba(239, 68, 68, 0.35);
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shadows & Glows */
+  --glow-orange: 0 0 24px rgba(247, 147, 26, 0.28);
+  --glow-cyan: 0 0 24px rgba(56, 189, 248, 0.25);
+  --glow-red: 0 0 24px rgba(239, 68, 68, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.font-heading { font-family: var(--font-heading); }
+.font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.font-body { font-family: var(--font-body); }
+
+/* Scientific UI Classes */
+.hud-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s ease;
+}
+
+.hud-panel-orange {
+  border-color: rgba(247, 147, 26, 0.4);
+  box-shadow: 0 0 20px rgba(247, 147, 26, 0.12);
+}
+
+.hud-panel-cyan {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+}
+
+.hud-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hud-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+/* Button system */
+.btn-primary {
+  background: var(--grad-primary);
+  color: #030304;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(247, 147, 26, 0.35);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(247, 147, 26, 0.55);
+}
+
+.btn-secondary {
+  background: rgba(30, 41, 59, 0.5);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-secondary:hover {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* App Container */
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  grid-template-rows: 58px 1fr;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1000px 500px at 50% 0%, rgba(247, 147, 26, 0.04), transparent 65%),
+    radial-gradient(1200px 600px at 15% 90%, rgba(56, 189, 248, 0.03), transparent 70%);
+}
+
+.main-workspace {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--bg);
+}
+
+/* Technical HUD Radar Animations */
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.radar-ring {
+  animation: radar-pulse 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  transform-origin: center;
+}
+
+@keyframes sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  animation: sweep 6s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes dash-move {
+  to { stroke-dashoffset: -36; }
+}
+
+.route-dash-active {
+  animation: dash-move 1.4s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; filter: drop-shadow(0 0 10px var(--primary)); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Custom Checkbox / Toggle */
+.tech-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.tech-toggle:hover {
+  color: var(--foreground);
+}
+
+.tech-toggle input[type="checkbox"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  position: relative;
+  cursor: pointer;
+}
+
+.tech-toggle input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(247, 147, 26, 0.5);
+}
+
+.tech-toggle input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  font-size: 10px;
+  color: #030304;
+  font-weight: 800;
+}
+
+/* Fade-in animation (used by decision log entries and dynamic UI elements) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Scale-in animation */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Status dot pulse animation for live indicators */
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 4px currentColor; opacity: 1; }
+  50% { box-shadow: 0 0 10px currentColor; opacity: 0.7; }
+}
+
+.status-live {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* Map entity hover glow */
+@keyframes entity-hover {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.25) drop-shadow(0 0 8px rgba(247, 147, 26, 0.5)); }
+}
