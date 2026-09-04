@@ -1,0 +1,19 @@
+{
+    "sea_ice": {
+      "risk": 35,
+      "concentration": 72
+    },
+    "iceberg": {
+      "risk": 20,
+      "count": 12
+    },
+    "weather": {
+      "risk": 15,
+      "wind_speed": 18,
+      "temperature": -12
+    },
+    "ocean": {
+      "risk": 10,
+      "current_speed": 0.8
+    }
+  }
